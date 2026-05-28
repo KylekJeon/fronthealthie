@@ -1,4 +1,3 @@
-// src/hooks/useBoard.ts
 import { useReducer } from "react";
 import type { BoardState, Card, Character, ColumnId, Mood } from "../types";
 

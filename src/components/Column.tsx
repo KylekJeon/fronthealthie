@@ -1,4 +1,3 @@
-// src/components/Column.tsx
 import { useDroppable } from "@dnd-kit/core";
 import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { Card } from "./Card";
@@ -11,10 +10,7 @@ type ColumnProps = {
 };
 
 export function Column({ id, title, cards }: ColumnProps) {
-  // The droppable ref is attached to the OUTER column element so the entire
-  // column area — header included — counts as a drop target. Otherwise the
-  // top of the column registers as "not over a droppable" and the highlight
-  // flickers.
+  /* Whole section is droppable so the header counts as a drop target. */
   const { setNodeRef, isOver } = useDroppable({ id });
 
   return (

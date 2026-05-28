@@ -26,8 +26,7 @@ type CharactersResponse = {
 
 /**
  * Fetch the first page of Rick and Morty characters.
- * Throws on network failure or GraphQL errors so callers (the hook) can
- * surface a clean error state.
+ * Throws on network failure or GraphQL errors so callers (the hook) can surface a clean error state.
  */
 export async function fetchCharacters(): Promise<Character[]> {
   const response = await fetch(ENDPOINT, {
@@ -42,7 +41,7 @@ export async function fetchCharacters(): Promise<Character[]> {
 
   const json: CharactersResponse = await response.json();
 
-  // GraphQL can return HTTP 200 with an `errors` array, so check explicitly.
+  /* GraphQL can return HTTP 200 with an `errors` array, so check explicitly. */
   if (json.errors?.length) {
     throw new Error(json.errors.map((e) => e.message).join("; "));
   }

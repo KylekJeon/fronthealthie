@@ -1,4 +1,3 @@
-// src/components/Board.tsx
 import { useState } from "react";
 import {
   DndContext,
@@ -8,7 +7,6 @@ import {
   useSensor,
   useSensors,
   pointerWithin,
-  rectIntersection,
   type DragEndEvent,
   type DragStartEvent,
 } from "@dnd-kit/core";
@@ -32,8 +30,7 @@ function resolveColumn(board: BoardState, id: string): ColumnId | undefined {
 }
 
 export function Board({ board, moveCard, reorderCard }: BoardProps) {
-  // The card currently being dragged (null when not dragging). Used to render
-  // a floating clone in the DragOverlay.
+  /* The card currently being dragged (null when not dragging). Used to render a floating clone in the DragOverlay. */
   const [activeId, setActiveId] = useState<string | null>(null);
 
   const sensors = useSensors(
@@ -78,7 +75,7 @@ export function Board({ board, moveCard, reorderCard }: BoardProps) {
     }
   }
 
-  // The full card object for the overlay clone.
+  /* The full card object for the overlay clone. */
   const activeCard = activeId ? board.cards[activeId] : null;
 
   return (

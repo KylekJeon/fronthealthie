@@ -1,4 +1,3 @@
-// src/App.tsx
 import { useEffect, useRef } from "react";
 import confetti from "canvas-confetti";
 import { AddCardForm } from "./components/AddCardForm";
@@ -9,8 +8,7 @@ import "./App.css";
 export default function App() {
   const { board, addCard, moveCard, reorderCard } = useBoard();
 
-  // Fire confetti when a card ARRIVES in Done (count increases).
-  // Kept here as a side effect rather than in the reducer, which stays pure.
+  /* Fire confetti when a card arrives in Done. */
   const prevDoneCount = useRef(board.columns.done.length);
   useEffect(() => {
     const doneCount = board.columns.done.length;

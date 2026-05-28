@@ -7,8 +7,10 @@ export type Character = {
 
 export type ColumnId = "todo" | "doing" | "done";
 
-// A card's `id` is its own identity (generated client-side), distinct from
-// `character.id` — the same character can be assigned to multiple cards.
+/* 
+ * A card's `id` is its own identity (generated client-side), distinct from
+ * `character.id` (the same character can be assigned to multiple cards).
+ */
 export type Card = {
   id: string;
   title: string;
@@ -16,17 +18,18 @@ export type Card = {
   mood: Mood;
 };
 
-// Board state is normalized:
-//  - `cards` looks up every card by id
-//  - `columns` holds, per column, the ORDERED list of card ids
-// The ordered id arrays ARE the within-column order, which maps cleanly
-// onto @dnd-kit/sortable.
+/**
+ * Board state is normalized:
+ *  `cards` looks up every card by id
+ *  `columns` holds, per column, the ordered list of card ids
+ *
+ *  Order comes from array position, which is what dnd-kit/sortable expects.
+ */
 export type BoardState = {
   cards: Record<string, Card>;
   columns: Record<ColumnId, string[]>;
 };
 
-// Static column metadata for rendering in a fixed order with display titles.
 export type ColumnMeta = {
   id: ColumnId;
   title: string;

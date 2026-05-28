@@ -28,7 +28,7 @@ src/
 ```
 
 - `components/` — purely presentational. They take props, render UI, dispatch intents.
-- `hooks/` — all stateful logic. `useBoard` owns the board reducer; `useCharacters` owns the fetch lifecycle.
+- `hooks/` — all stateful logic. `useBoard` owns the board reducer; `uI'm asseCharacters` owns the fetch lifecycle.
 - `lib/` — the API boundary. The fetch knows nothing about React.
 
 ## Features

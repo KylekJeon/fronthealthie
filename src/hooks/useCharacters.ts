@@ -1,4 +1,3 @@
-// src/hooks/useCharacters.ts
 import { useEffect, useState } from "react";
 import { fetchCharacters } from "../lib/rickAndMorty";
 import type { Character } from "../types";
@@ -22,8 +21,7 @@ export function useCharacters(): UseCharactersResult {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    // Guard against setting state after unmount (e.g. React 18 StrictMode
-    // double-invoke in dev, or the component unmounting mid-request).
+    // Skip state updates after unmount or StrictMode re-run.
     let active = true;
 
     fetchCharacters()

@@ -1,4 +1,3 @@
-// src/components/AddCardForm.tsx
 import { useState } from "react";
 import { useCharacters } from "../hooks/useCharacters";
 import { MOODS } from "../types";
@@ -23,9 +22,9 @@ export function AddCardForm({ onAdd }: AddCardFormProps) {
   const canSubmit =
     title.trim().length > 0 && selectedCharacter !== undefined && mood !== "";
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.SubmitEvent) => {
     e.preventDefault();
-    if (!canSubmit || !selectedCharacter || mood === "") return;
+    if (!selectedCharacter || mood === "" || title.trim().length === 0) return;
     onAdd(title.trim(), selectedCharacter, mood);
     setTitle("");
     setCharacterId("");

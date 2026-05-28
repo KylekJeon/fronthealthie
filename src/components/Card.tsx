@@ -1,4 +1,3 @@
-// src/components/Card.tsx
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import type { Card as CardType } from "../types";
